@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://c0sribdevstmat01"]
+
+[ext_resource type="Shader" path="res://generated_shaders/tier2_device_state.gdshader" id="1_devstate"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_devstate")
+shader_parameter/on_color = Color(1, 0.86, 0.62, 1)
+shader_parameter/off_color = Color(0.18, 0.18, 0.2, 1)
+shader_parameter/emissive_value = 0.0
+shader_parameter/emissive_gain = 2.0
+shader_parameter/pulse_phase = 0.0
+shader_parameter/pulse_gain = 0.6
+shader_parameter/alert_phase = 0.0
+shader_parameter/alert_color = Color(1, 0.15, 0.1, 1)
+shader_parameter/base_roughness = 0.55
+shader_parameter/base_metallic = 0.0

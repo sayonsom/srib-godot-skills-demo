@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0sribdock00001"]
+
+[ext_resource type="Theme" path="res://ui/srib_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/integration/control_dock.gd" id="2_dock"]
+
+[node name="ControlDock" type="CanvasLayer"]
+script = ExtResource("2_dock")
+
+[node name="DockPanel" type="PanelContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -300.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("1_theme")
+
+[node name="DockContent" type="VBoxContainer" parent="DockPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="DockPanel/DockContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.302, 0.816, 0.882, 1)
+theme_override_font_sizes/font_size = 22
+text = "Home Devices"
+
+[node name="Hint" type="Label" parent="DockPanel/DockContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.624, 0.69, 0.764, 1)
+theme_override_font_sizes/font_size = 13
+text = "Toggle a device to see the 3D home react."
+
+[node name="Separator" type="HSeparator" parent="DockPanel/DockContent"]
+layout_mode = 2
+
+[node name="DeviceList" type="VBoxContainer" parent="DockPanel/DockContent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4

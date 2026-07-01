@@ -1,0 +1,69 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://c0sribtheme0001"]
+
+; SRIB app theme — dark home-automation palette (matches icon.svg).
+; Tokens:
+;   bg / dock ...... Color(0.055, 0.09, 0.149)   #0e1726
+;   surface ........ Color(0.086, 0.133, 0.227)  #16223a
+;   text primary ... Color(0.909, 0.933, 0.964)   #e8eef6
+;   text muted ..... Color(0.624, 0.690, 0.764)   #9fb0c3
+;   accent (cyan) .. Color(0.302, 0.816, 0.882)   #4dd0e1
+;   warm ........... Color(1.0, 0.8, 0.4)          #ffcc66
+
+[sub_resource type="StyleBoxFlat" id="sb_dock"]
+bg_color = Color(0.055, 0.09, 0.149, 0.94)
+border_width_top = 1
+border_color = Color(0.302, 0.816, 0.882, 0.35)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_normal"]
+bg_color = Color(0.086, 0.133, 0.227, 1.0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_hover"]
+bg_color = Color(0.12, 0.19, 0.31, 1.0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_pressed"]
+bg_color = Color(0.302, 0.816, 0.882, 1.0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[resource]
+default_font_size = 18
+PanelContainer/styles/panel = SubResource("sb_dock")
+Label/colors/font_color = Color(0.909, 0.933, 0.964, 1.0)
+Label/font_sizes/font_size = 18
+Button/colors/font_color = Color(0.909, 0.933, 0.964, 1.0)
+Button/colors/font_hover_color = Color(1.0, 1.0, 1.0, 1.0)
+Button/colors/font_pressed_color = Color(0.055, 0.09, 0.149, 1.0)
+Button/font_sizes/font_size = 18
+Button/styles/normal = SubResource("sb_btn_normal")
+Button/styles/hover = SubResource("sb_btn_hover")
+Button/styles/pressed = SubResource("sb_btn_pressed")
+CheckButton/colors/font_color = Color(0.909, 0.933, 0.964, 1.0)
+CheckButton/font_sizes/font_size = 18

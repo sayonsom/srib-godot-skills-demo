@@ -1,0 +1,72 @@
+[gd_scene load_steps=10 format=3 uid="uid://c0sribhomeview01"]
+
+[ext_resource type="PackedScene" uid="uid://c0sribdevice001" path="res://scenes/device.tscn" id="1_device"]
+[ext_resource type="Script" path="res://scripts/integration/smartthings_sim.gd" id="2_sim"]
+[ext_resource type="PackedScene" uid="uid://c0sribdock00001" path="res://ui/control_dock.tscn" id="3_dock"]
+[ext_resource type="Script" path="res://scripts/ui/accessibility_announcer.gd" id="4_a11y"]
+[ext_resource type="Script" path="res://scripts/integration/home_camera.gd" id="5_cam"]
+
+[sub_resource type="Environment" id="Env_home"]
+background_mode = 1
+background_color = Color(0.03, 0.05, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.2, 0.25, 0.35, 1)
+ambient_light_energy = 0.4
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.1
+
+[sub_resource type="PlaneMesh" id="Plane_floor"]
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.07, 0.09, 0.13, 1)
+roughness = 0.9
+metallic = 0.0
+
+[node name="HomeView" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_home")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, -0.707, 0, 0.707, 0.707, 0, 6, 0)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 7.5)
+current = true
+fov = 60.0
+script = ExtResource("5_cam")
+look_target = Vector3(0, 0.5, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("Plane_floor")
+surface_material_override/0 = SubResource("Mat_floor")
+
+[node name="Devices" type="Node3D" parent="."]
+
+[node name="LivingLamp" parent="Devices" instance=ExtResource("1_device")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 2, 0)
+device_id = &"living_lamp"
+
+[node name="BedroomAC" parent="Devices" instance=ExtResource("1_device")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2, 0)
+device_id = &"bedroom_ac"
+
+[node name="KitchenSink" parent="Devices" instance=ExtResource("1_device")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2, 0)
+device_id = &"kitchen_sink"
+
+[node name="HallwayLight" parent="Devices" instance=ExtResource("1_device")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2, 0)
+device_id = &"hallway_light"
+
+[node name="SmartThingsSim" type="Node" parent="."]
+script = ExtResource("2_sim")
+
+[node name="ControlDock" parent="." instance=ExtResource("3_dock")]
+
+[node name="AccessibilityAnnouncer" type="CanvasLayer" parent="."]
+script = ExtResource("4_a11y")

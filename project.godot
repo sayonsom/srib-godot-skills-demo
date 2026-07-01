@@ -1,0 +1,33 @@
+; Engine configuration file.
+; SRIB — Godot 4.6 Android 3D SmartThings home view (skills demo project)
+;
+; This is a STANDALONE demo project. It exists to prove that the SRIB
+; Claude Code skills (srib-identify, srib-triage, srib-view, srib-model,
+; srib-design, srib-integration) can drive a feature from an Excel backlog
+; all the way to working Godot code.
+
+config_version=5
+
+[application]
+
+config/name="SRIB Skills Demo"
+config/description="Standalone demo of the SRIB Godot skill chain: Excel backlog -> tickets -> shaders, model, design, integration."
+run/main_scene="res://scenes/home_view.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+DeviceState="*res://scripts/autoloads/device_state.gd"
+
+[display]
+
+window/size/viewport_width=1152
+window/size/viewport_height=648
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
