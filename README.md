@@ -115,27 +115,34 @@ tickets in wave order.
 
 ## Verification (this actually compiles and runs)
 
-Everything below was run against Godot **4.6.2.stable** on macOS (Metal, Forward+):
+Verified against Godot **4.6.2.stable**, Forward+ (Metal on macOS, Vulkan on
+Linux). One command does the checks on any OS:
+
+```bash
+./tools/verify.sh     # headless import + smoke test; needs no GPU or display
+```
 
 - **Headless import** — no script parse errors, no scene load errors, no bad
   resource references.
 - **Headless smoke test** — [`tests/smoke.tscn`](tests/smoke.tscn) drives
   `DeviceState` and asserts the full pipeline reacts (state → signals →
   accessibility announcement). Result: **PASS (5 checks)**.
-  ```bash
-  godot --headless --path . res://tests/smoke.tscn
-  # SMOKE ok: living_lamp starts OFF
-  # SMOKE ok: living_lamp turns ON
-  # SMOKE ok: bedroom_ac becomes active
-  # [A11y announce] Water leak detected at the Kitchen Sink. Please check immediately.
-  # SMOKE ok: kitchen_sink water == detected
-  # [A11y announce] Water leak at the Kitchen Sink has cleared.
-  # SMOKE ok: kitchen_sink water cleared
-  # SMOKE RESULT: PASS (5 checks)
   ```
-- **GPU render** — the shader compiles on the real Metal renderer with no errors;
-  the hero screenshot above is a real frame from `scenes/home_view.tscn`
-  (rendered by [`tests/capture.tscn`](tests/capture.tscn)).
+  SMOKE ok: living_lamp starts OFF
+  SMOKE ok: living_lamp turns ON
+  SMOKE ok: bedroom_ac becomes active
+  [A11y announce] Water leak detected at the Kitchen Sink. Please check immediately.
+  SMOKE ok: kitchen_sink water == detected
+  [A11y announce] Water leak at the Kitchen Sink has cleared.
+  SMOKE ok: kitchen_sink water cleared
+  SMOKE RESULT: PASS (5 checks)
+  ```
+- **GPU render** — the shader compiles on the real renderer with no errors; the
+  hero screenshot above is a real frame from `scenes/home_view.tscn`, regenerated
+  with `./tools/screenshot.sh` (uses `xvfb-run` automatically on a headless Linux box).
+
+> **On Linux?** See **[docs/BUILDING_ON_LINUX.md](docs/BUILDING_ON_LINUX.md)** — a full
+> guide to setting up Godot + these skills and building your *own* project from scratch.
 
 ---
 

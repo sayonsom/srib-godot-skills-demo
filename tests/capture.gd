@@ -1,7 +1,10 @@
 extends Node
 ## Renders a representative still of the home view (some lamps glowing, the AC
 ## breathing, the kitchen sink leaking) and saves it to docs/ for the README.
-## Run:  godot --path . --rendering-driver metal res://tests/capture.gd_scene
+## Run it with the cross-platform helper (picks the driver per-OS, uses xvfb on
+## a headless Linux box):
+##   ./tools/screenshot.sh
+## Or directly:  godot --path . --rendering-driver <vulkan|opengl3|metal> res://tests/capture.tscn
 
 func _ready() -> void:
 	await get_tree().process_frame

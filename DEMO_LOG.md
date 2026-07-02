@@ -5,7 +5,8 @@ ticket(s) it satisfies, in the order the pipeline ran. It is the audit trail beh
 the claim "these skills work."
 
 The project was built by invoking the SRIB skills in sequence against a single
-Excel backlog, on Godot **4.6.2.stable** (macOS, Metal / Forward+).
+Excel backlog, on Godot **4.6.2.stable**, Forward+ (Metal on macOS; the same
+project verifies on Linux with Vulkan — see `docs/BUILDING_ON_LINUX.md`).
 
 ---
 
@@ -117,4 +118,4 @@ Demonstrated separately on ad-hoc ideas (it routes; it does not implement):
 ### Results
 - Headless editor import: **0 errors**.
 - Smoke test: **PASS (5/5)**, both leak announcements fired via the real accessibility API.
-- Metal render: shader compiles, no errors; screenshot captured.
+- GPU render: shader compiles, no errors; screenshot captured (`./tools/screenshot.sh`).

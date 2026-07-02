@@ -74,19 +74,32 @@ srib-design SRIB-009     # TalkBack leak announcement (AFTER 008 defines leak_al
 
 ## 6. Verify
 
+Cross-platform helper scripts (Linux + macOS) do the first two for you:
+
 ```bash
-# import + parse check
+./tools/verify.sh        # headless import + smoke test  → SMOKE RESULT: PASS (5 checks)
+./tools/screenshot.sh    # real GPU render → docs/home_view_preview.png (uses xvfb on headless Linux)
+```
+
+Or run the raw commands:
+
+```bash
+# import + parse check (no GPU/display needed)
 godot --headless --path . --editor --quit
 
-# pipeline smoke test  → SMOKE RESULT: PASS (5 checks)
+# pipeline smoke test
 godot --headless --path . res://tests/smoke.tscn
 
-# real render (shader compiles on GPU), regenerates the hero screenshot
-godot --path . --rendering-driver metal res://tests/capture.tscn
+# real render (shader compiles on GPU) — driver is per-OS:
+#   Linux desktop: vulkan (default) or opengl3   |   macOS: metal
+godot --path . --rendering-driver vulkan res://tests/capture.tscn
 
 # or just play it
 godot --path . scenes/home_view.tscn
 ```
+
+> Linux/Windows note: use `--rendering-driver vulkan` (or `opengl3` on older GPUs);
+> `metal` is macOS-only. See [BUILDING_ON_LINUX.md](BUILDING_ON_LINUX.md) for headless/CI rendering.
 
 ---
 
