@@ -177,24 +177,54 @@ else
 	warn "No display; screenshots need a desktop or xvfb (Linux)."
 fi
 
-# ---------- 4. skills present for Claude Code ------------------------------
-step "Checking the six SRIB skills are installed for Claude Code"
-SKILLS_DIR="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
-missing=""
-for s in srib-identify srib-triage srib-view srib-model srib-design srib-integration; do
-	[ -d "$SKILLS_DIR/$s" ] || missing="$missing $s"
+# ---------- 4. skills: repo bundle and/or ~/.claude/skills -----------------
+step "Locating the six SRIB skills (repo bundle or personal install)"
+SKILL_NAMES="srib-identify srib-triage srib-view srib-model srib-design srib-integration"
+USER_SKILLS="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
+BUNDLED_SKILLS="$REPO_ROOT/.claude/skills"
+[ -d "$REPO_ROOT/skills" ] && ALT_BUNDLED="$REPO_ROOT/skills" || ALT_BUNDLED=""
+
+has_all_skills() { local d="$1" s; for s in $SKILL_NAMES; do [ -d "$d/$s" ] || return 1; done; return 0; }
+
+RESOLVED_SKILLS_DIR=""
+for cand in "$BUNDLED_SKILLS" "$ALT_BUNDLED" "$USER_SKILLS"; do
+	[ -n "$cand" ] || continue
+	if has_all_skills "$cand"; then RESOLVED_SKILLS_DIR="$cand"; break; fi
 done
-if [ -z "$missing" ]; then
-	ok "All six SRIB skills found in $SKILLS_DIR"
+
+if [ -n "$RESOLVED_SKILLS_DIR" ]; then
+	ok "All six skills found in: $RESOLVED_SKILLS_DIR"
+	if [ "$RESOLVED_SKILLS_DIR" = "$BUNDLED_SKILLS" ] || [ "$RESOLVED_SKILLS_DIR" = "$ALT_BUNDLED" ]; then
+		ok "These are bundled in the repo — Claude Code auto-loads them when you run 'claude' here."
+	fi
 else
-	warn "Not found in $SKILLS_DIR:$missing"
-	warn "The skills execute *inside Claude Code*, not from this script. Make sure they're"
-	warn "installed in your Claude Code skills directory before running the chain."
+	warn "Not all six skills are bundled in the repo or present in $USER_SKILLS."
+fi
+
+# Make them work in ANY Claude Code session: copy bundled skills that are missing
+# from the personal dir (never overwrites an existing one). Opt out: SKIP_SKILL_INSTALL=1
+if [ -d "$BUNDLED_SKILLS" ] && [ "${SKIP_SKILL_INSTALL:-0}" != "1" ]; then
+	installed=""
+	for s in $SKILL_NAMES; do
+		if [ -d "$BUNDLED_SKILLS/$s" ] && [ ! -d "$USER_SKILLS/$s" ]; then
+			mkdir -p "$USER_SKILLS"
+			cp -R "$BUNDLED_SKILLS/$s" "$USER_SKILLS/$s" && installed="$installed $s"
+		fi
+	done
+	if [ -n "$installed" ]; then
+		ok "Installed bundled skills into $USER_SKILLS:$installed"
+	else
+		ok "Personal skills dir already covered (nothing to copy)."
+	fi
+	[ -z "$RESOLVED_SKILLS_DIR" ] && has_all_skills "$USER_SKILLS" && RESOLVED_SKILLS_DIR="$USER_SKILLS"
 fi
 
 # ---------- 5a. srib-identify parser sanity check --------------------------
 step "Testing the srib-identify parser on the bundled backlog"
-PARSER="$SKILLS_DIR/srib-identify/scripts/parse_excel.py"
+PARSER=""
+for d in "$RESOLVED_SKILLS_DIR" "$BUNDLED_SKILLS" "$USER_SKILLS"; do
+	[ -n "$d" ] && [ -f "$d/srib-identify/scripts/parse_excel.py" ] && { PARSER="$d/srib-identify/scripts/parse_excel.py"; break; }
+done
 BACKLOG="backlog/srib_feature_backlog.xlsx"
 if [ -f "$PARSER" ] && have python3 && [ -f "$BACKLOG" ]; then
 	if python3 "$PARSER" "$BACKLOG" >/tmp/srib_parse.$$ 2>/dev/null; then

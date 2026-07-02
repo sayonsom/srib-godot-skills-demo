@@ -92,15 +92,27 @@ Acceptance Criteria, Priority, Requested By*):
 
 ## Run it yourself
 
-### Fastest path on Linux — one command
+### Fastest path — one command
 
-Just cloned this on Linux? Run the bootstrapper. It installs the tooling (Godot if
-missing, `openpyxl`, `xvfb`), checks the skills are present, and verifies the demo
-compiles + passes its smoke test — then tells you exactly what to run next:
+Just cloned this? Run the bootstrapper for your OS. It installs the tooling (Godot
+if missing, `openpyxl`, plus `xvfb` on Linux), **installs the bundled skills if you
+don't already have them**, and verifies the demo compiles + passes its smoke test —
+then tells you exactly what to run next.
 
 ```bash
+# Linux / macOS
 ./ONE_STEP_LINUX_READY.sh
 ```
+```powershell
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -File .\ONE_STEP_WINDOWS.ps1
+```
+
+> **The six skills are bundled in this repo** under [`.claude/skills/`](.claude/skills).
+> Claude Code auto-loads skills from a project's `.claude/skills/` when you run
+> `claude` in this folder — so the chain works even if nothing is installed in your
+> personal `~/.claude/skills`. The bootstrapper also copies any missing ones into
+> your personal dir so they're available everywhere.
 
 ### Manual
 
@@ -161,6 +173,9 @@ Linux). One command does the checks on any OS:
 ## Repository layout
 
 ```
+ONE_STEP_LINUX_READY.sh / ONE_STEP_WINDOWS.ps1   one-command setup + verify
+.claude/skills/   the six bundled SRIB skills (auto-loaded by Claude Code here)
+tools/         verify.sh, screenshot.sh, godot_env.sh   cross-platform helpers
 backlog/       srib_feature_backlog.xlsx      the starting requirement
 issues/        SRIB-001..011.md + EXECUTION_PLAN.md   ← srib-identify output
 generated_shaders/  tier2_device_state.gdshader       ← srib-view
@@ -173,7 +188,7 @@ scripts/integration/  smartthings_sim.gd, device_shader_controller.gd,
                       control_dock.gd, home_camera.gd  ← srib-integration
 scenes/        home_view.tscn, device.tscn            ← srib-integration
 tests/         smoke.tscn/.gd, capture.tscn/.gd       verification harness
-docs/          WALKTHROUGH.md, TRIAGE_EXAMPLE.md, SKILLS.md, home_view_preview.png
+docs/          BUILDING_ON_LINUX.md, WALKTHROUGH.md, TRIAGE_EXAMPLE.md, SKILLS.md, home_view_preview.png
 DEMO_LOG.md    exact file-by-file provenance (which skill produced what, in order)
 ```
 
