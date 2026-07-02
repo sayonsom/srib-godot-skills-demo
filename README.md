@@ -92,6 +92,18 @@ Acceptance Criteria, Priority, Requested By*):
 
 ## Run it yourself
 
+### Fastest path on Linux — one command
+
+Just cloned this on Linux? Run the bootstrapper. It installs the tooling (Godot if
+missing, `openpyxl`, `xvfb`), checks the skills are present, and verifies the demo
+compiles + passes its smoke test — then tells you exactly what to run next:
+
+```bash
+./ONE_STEP_LINUX_READY.sh
+```
+
+### Manual
+
 You need **Godot 4.6.2** (matches `config/features` in `project.godot`).
 
 ```bash

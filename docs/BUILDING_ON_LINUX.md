@@ -14,6 +14,16 @@ own project.
 
 ## 0. TL;DR
 
+**Just want this repo working now?** One command sets up everything and verifies it:
+
+```bash
+./ONE_STEP_LINUX_READY.sh
+```
+
+It installs Godot (if missing) + `openpyxl` + `xvfb`, checks the skills are present,
+and runs the import + smoke test. The rest of this guide is for building your *own*
+project from scratch:
+
 ```bash
 # 1. Tools (Debian/Ubuntu example)
 sudo apt update && sudo apt install -y python3-pip xvfb
